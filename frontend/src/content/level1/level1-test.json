@@ -1,0 +1,67 @@
+{
+  "levelId": 1,
+  "title": "Level 1 Readiness & Learning Check",
+  "subtitle": "5 quick real-world scenarios — taken before and after Level 1 to measure your growth",
+  "questions": [
+    {
+      "id": "t1-q1",
+      "question": "You receive an email from 'it-help@univ-verify.net' saying your campus account will be deleted in 12 hours unless you click a link. What is the safest action?",
+      "options": [
+        "Click the link to check if your student ID is listed",
+        "Ignore the link, open the official university portal from your own bookmark, and report the email",
+        "Reply to ask which IT staff member sent it"
+      ],
+      "correctIndex": 1,
+      "explanation": "Verifying independently via a trusted bookmark avoids lookalike domains and credential harvesting.",
+      "conceptTag": "phishing-sender"
+    },
+    {
+      "id": "t1-q2",
+      "question": "A scholarship email attaches 'award_notice.pdf.exe'. What is this file?",
+      "options": [
+        "A secure encrypted PDF",
+        "An executable program disguised to look like a PDF",
+        "A compressed calendar invite"
+      ],
+      "correctIndex": 1,
+      "explanation": "The final extension (.exe) determines how the OS runs the file.",
+      "conceptTag": "phishing-attachment"
+    },
+    {
+      "id": "t1-q3",
+      "question": "Which password choice is the strongest for your university portal?",
+      "options": [
+        "Student2026!",
+        "The same complex password you use on social media",
+        "A unique 4-word passphrase like 'harbor-velvet-cactus-orbit' saved in a password manager"
+      ],
+      "correctIndex": 2,
+      "explanation": "Unique multi-word passphrases defeat both brute-force guessing and credential stuffing.",
+      "conceptTag": "password-strength"
+    },
+    {
+      "id": "t1-q4",
+      "question": "At midnight, your phone receives 4 MFA login approval prompts you didn't trigger. What should you do?",
+      "options": [
+        "Approve once so the alerts stop",
+        "Deny the prompts and immediately change your password because it is likely compromised",
+        "Put the phone on airplane mode and keep the same password"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unexpected MFA prompts mean someone already entered your valid password.",
+      "conceptTag": "mfa-fatigue"
+    },
+    {
+      "id": "t1-q5",
+      "question": "Why is 'SPF: FAIL' in an email's security headers a major red flag?",
+      "options": [
+        "The sender's mail server was not authorized to send email for that domain",
+        "The email contains too many images",
+        "Your inbox storage is almost full"
+      ],
+      "correctIndex": 0,
+      "explanation": "SPF verifies whether the sending server is permitted by the claimed domain.",
+      "conceptTag": "phishing-headers"
+    }
+  ]
+}

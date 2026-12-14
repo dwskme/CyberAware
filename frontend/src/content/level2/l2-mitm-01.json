@@ -1,0 +1,299 @@
+{
+  "id": "l2-mitm-01",
+  "levelId": 2,
+  "order": 1,
+  "title": "Free Café Wi-Fi Intercept",
+  "topic": "Man in the Middle",
+  "subtitle": "Level 2 Showcase — Find the attacker in live traffic & choose a responsible response",
+  "isCheckpoint": false,
+  "estimatedMinutes": 5,
+  "scene": {
+    "backdrop": "cafe_wifi",
+    "character": "sam",
+    "characterName": "Sam (Campus Café & Freelance Lead)",
+    "expression": "worried",
+    "dialogue": "I connected to 'Campus_Free_WiFi_5G' at the café to log into the university portal, and a strange certificate warning popped up. Can you inspect the network route and logs?",
+    "caseGoalSummary": "Inspect the 2D network diagram, browser TLS bar, and ARP/HTTP logs to spot 3 MITM clues—then handle a freelance client brief."
+  },
+  "learnCards": [
+    {
+      "title": "What is a Man-in-the-Middle (MITM) attack?",
+      "body": "On untrusted Wi-Fi, an attacker can spoof the gateway (ARP spoofing) so your traffic silently routes through their laptop before reaching the website.",
+      "tip": "Watch for sudden gateway MAC address changes in ARP logs.",
+      "icon": "wifi"
+    },
+    {
+      "title": "Never ignore TLS / HTTPS certificate warnings",
+      "body": "When an attacker tries to intercept encrypted login traffic, they cannot forge the real site's trusted certificate—causing an 'invalid cert' warning or HTTP downgrade.",
+      "tip": "Stop immediately if a login page loses valid HTTPS.",
+      "icon": "lock"
+    },
+    {
+      "title": "Testing security responsibly",
+      "body": "When working on real client briefs, always stay strictly inside the agreed scope and rules (e.g., never run denial-of-service floods).",
+      "tip": "Responsible testing protects users and keeps your work legal and ethical.",
+      "icon": "file-check"
+    }
+  ],
+  "spotIt": {
+    "kind": "network_flow",
+    "wifiName": "Campus_Free_WiFi_5G (Open / Unencrypted)",
+    "browserUrl": "http://univ-login.example/login",
+    "certStatus": "invalid",
+    "certDetail": "NET::ERR_CERT_AUTHORITY_INVALID — Issued to: Self-Signed-CafeProxy",
+    "nodes": [
+      {
+        "id": "node-student",
+        "label": "Student Laptop",
+        "sublabel": "192.168.1.42",
+        "role": "student",
+        "x": 35,
+        "y": 95
+      },
+      {
+        "id": "node-attacker",
+        "label": "Unknown Proxy Node",
+        "sublabel": "MAC 02:AB:CD:EF:01:02",
+        "role": "attacker",
+        "x": 270,
+        "y": 40
+      },
+      {
+        "id": "node-router",
+        "label": "Café Router",
+        "sublabel": "192.168.1.1 (orig)",
+        "role": "router",
+        "x": 270,
+        "y": 170
+      },
+      {
+        "id": "node-website",
+        "label": "University Website",
+        "sublabel": "univ-login.example",
+        "role": "website",
+        "x": 520,
+        "y": 95
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "node-student",
+        "target": "node-attacker",
+        "label": "Traffic rerouted!",
+        "suspicious": true
+      },
+      {
+        "id": "e2",
+        "source": "node-attacker",
+        "target": "node-website",
+        "label": "Intercepted login",
+        "suspicious": true
+      },
+      {
+        "id": "e3",
+        "source": "node-router",
+        "target": "node-website",
+        "label": "Bypassed normal path",
+        "suspicious": false
+      }
+    ],
+    "logs": [
+      {
+        "id": "log-ok",
+        "timestamp": "09:11:50",
+        "text": "DHCP  lease  192.168.1.42  gateway=192.168.1.1"
+      },
+      {
+        "id": "log-arp",
+        "timestamp": "09:12:04",
+        "text": "ARP reply  192.168.1.1 is-at 02:AB:CD:EF:01:02  (changed)"
+      },
+      {
+        "id": "log-http",
+        "timestamp": "09:12:09",
+        "text": "HTTP  GET /login  host=univ-login.example  cert=invalid"
+      }
+    ],
+    "goals": [
+      { "id": "g-mitm-node", "label": "Select the rogue interceptor node on the 2D network map" },
+      { "id": "g-mitm-arp", "label": "Flag the spoofed ARP gateway MAC change in the log" },
+      { "id": "g-mitm-cert", "label": "Inspect the invalid certificate / HTTP downgrade warning" }
+    ],
+    "hotspots": [
+      {
+        "id": "hs-node-attacker",
+        "targetId": "node-attacker",
+        "goalId": "g-mitm-node",
+        "isThreat": true,
+        "conceptTag": "mitm-routing",
+        "feedback": "Spot on! All student traffic is being detoured through the rogue Unknown Proxy Node (02:AB:CD:EF:01:02) before reaching the university site.",
+        "hints": [
+          "Trace the animated red traffic path leaving the Student Laptop.",
+          "Click the red 'Unknown Proxy Node' sitting between Student and Website."
+        ]
+      },
+      {
+        "id": "hs-log-arp",
+        "targetId": "log-arp",
+        "goalId": "g-mitm-arp",
+        "isThreat": true,
+        "conceptTag": "mitm-arp",
+        "feedback": "Great log analysis! Gateway 192.168.1.1 suddenly changing MAC address to 02:AB:CD:EF:01:02 is classic ARP spoofing.",
+        "hints": [
+          "Look at the network log strip at the bottom of the stage.",
+          "Click the 09:12:04 ARP reply line showing '(changed)'."
+        ]
+      },
+      {
+        "id": "hs-cert",
+        "targetId": "browser-cert",
+        "goalId": "g-mitm-cert",
+        "isThreat": true,
+        "conceptTag": "mitm-cert",
+        "feedback": "Exactly right! An invalid self-signed certificate and plain HTTP login mean the connection is no longer safely encrypted end-to-end.",
+        "hints": [
+          "Inspect the browser address bar at the top of the 2D stage (or the 09:12:09 log line).",
+          "Click the red 'Cert Invalid / HTTP' badge in the browser bar or the 09:12:09 HTTP log line."
+        ]
+      },
+      {
+        "id": "hs-log-http",
+        "targetId": "log-http",
+        "goalId": "g-mitm-cert",
+        "isThreat": true,
+        "conceptTag": "mitm-cert",
+        "feedback": "Great eye! 'HTTP GET /login ... cert=invalid' confirms credentials would be exposed to the interceptor.",
+        "hints": [
+          "Look at the second suspicious line in the log strip.",
+          "Click the 09:12:09 HTTP / cert=invalid log entry."
+        ]
+      },
+      {
+        "id": "hs-node-student",
+        "targetId": "node-student",
+        "isThreat": false,
+        "conceptTag": "mitm-routing",
+        "feedback": "That's Sam's own laptop—trace where its traffic is being redirected."
+      },
+      {
+        "id": "hs-node-website",
+        "targetId": "node-website",
+        "isThreat": false,
+        "conceptTag": "mitm-routing",
+        "feedback": "The University Website is the legitimate destination—look at what sits in the middle!"
+      },
+      {
+        "id": "hs-log-ok",
+        "targetId": "log-ok",
+        "isThreat": false,
+        "conceptTag": "mitm-arp",
+        "feedback": "Initial DHCP lease assignment at 09:11:50 is normal when joining Wi-Fi—check the later lines."
+      }
+    ]
+  },
+  "practise": [
+    {
+      "id": "p1",
+      "badge": "Café Defence",
+      "briefTitle": "Protect Your Login on Public Wi-Fi",
+      "prompt": "You confirmed an active MITM attack on the café Wi-Fi. What should Sam do before logging in?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A",
+          "text": "Cancel the login, disconnect from the café Wi-Fi, switch to mobile hotspot or trusted VPN, and verify valid HTTPS.",
+          "isCorrect": true,
+          "consequencePortrait": "relieved",
+          "consequenceTitle": "Traffic Secured",
+          "explanation": "Leaving the compromised Wi-Fi and enforcing valid HTTPS / VPN prevents anyone on the local network from reading your login.",
+          "conceptTag": "mitm-cert"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "text": "Click 'Proceed anyway (unsafe)' on the certificate warning so you can finish quickly.",
+          "isCorrect": false,
+          "consequencePortrait": "shocked",
+          "consequenceTitle": "Credentials Intercepted!",
+          "explanation": "Bypassing certificate warnings hands your username and password straight to the proxy attacker.",
+          "conceptTag": "mitm-cert"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "text": "Refresh the page three times on the same Wi-Fi and log in.",
+          "isCorrect": false,
+          "consequencePortrait": "worried",
+          "consequenceTitle": "Still Routed Through Attacker",
+          "explanation": "Refreshing does not fix ARP spoofing on a hostile network.",
+          "conceptTag": "mitm-arp"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "badge": "Client Brief",
+      "briefTitle": "Pick the Responsible Approach",
+      "prompt": "CLIENT BRIEF: Test the login page. In scope: the login form. Rules: no denial-of-service testing, and stop if anything breaks. Which approach fits the rules?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A",
+          "text": "Check login rate limits gently within the agreed rules and document findings.",
+          "isCorrect": true,
+          "consequencePortrait": "relieved",
+          "consequenceTitle": "Responsible Security Testing",
+          "explanation": "Checking login limits safely stays strictly inside scope, respects the no-DoS rule, and gives the client actionable security evidence.",
+          "conceptTag": "responsible-testing"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "text": "Flood the login page with thousands of requests per second to crash it.",
+          "isCorrect": false,
+          "consequencePortrait": "shocked",
+          "consequenceTitle": "Rule Violation (DoS)",
+          "explanation": "Flooding violates the explicit 'no denial-of-service' rule and disrupts real users.",
+          "conceptTag": "responsible-testing"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "text": "Probe unrelated admin servers outside the agreed scope to find extra bugs.",
+          "isCorrect": false,
+          "consequencePortrait": "worried",
+          "consequenceTitle": "Out of Scope",
+          "explanation": "Testing systems outside written authorization is irresponsible and can be illegal.",
+          "conceptTag": "responsible-testing"
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "question": "What does a sudden change in the gateway's MAC address in an ARP log warn you about?",
+      "options": [
+        "Your laptop battery needs charging",
+        "Another device on the network may be spoofing the router to intercept traffic",
+        "HTTPS encryption just became stronger"
+      ],
+      "correctIndex": 1,
+      "explanation": "ARP spoofing tricks your laptop into sending local gateway traffic to the attacker's MAC address.",
+      "conceptTag": "mitm-arp"
+    },
+    {
+      "id": "c2",
+      "question": "Why should you stop when a login page shows 'cert=invalid' on public Wi-Fi?",
+      "options": [
+        "An attacker may be intercepting the connection with a forged or self-signed certificate",
+        "It only means the website logo didn't load",
+        "Public Wi-Fi always disables certificates safely"
+      ],
+      "correctIndex": 0,
+      "explanation": "TLS certificates verify the site's identity; an invalid cert is a major MITM warning.",
+      "conceptTag": "mitm-cert"
+    }
+  ]
+}

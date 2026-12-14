@@ -1,0 +1,179 @@
+{
+  "id": "l1-mfa-01",
+  "levelId": 1,
+  "order": 4,
+  "title": "Midnight Login Prompt",
+  "topic": "Passwords & Login",
+  "subtitle": "Defeat MFA push-bombing and fake verification code texts",
+  "isCheckpoint": false,
+  "estimatedMinutes": 4,
+  "scene": {
+    "backdrop": "dorm_night",
+    "character": "alex",
+    "characterName": "Alex (Dormmate)",
+    "expression": "shocked",
+    "dialogue": "It's 11:45 PM and I'm not even logging in—why does my phone keep buzzing with MFA approval prompts?!",
+    "caseGoalSummary": "Inspect Alex's phone and laptop screen to spot 3 signs of an active MFA attack."
+  },
+  "learnCards": [
+    {
+      "title": "Never approve unexpected MFA prompts",
+      "body": "Attackers who steal your password may spam login prompts late at night hoping you tap 'Approve' just to make the buzzing stop (MFA fatigue).",
+      "tip": "Always check the location and time on every approval notification.",
+      "icon": "smartphone"
+    },
+    {
+      "title": "Never share one-time codes",
+      "body": "Real IT support will never text or call asking you to read back a 6-digit login code.",
+      "tip": "Authenticator apps or hardware passkeys are much safer than SMS codes.",
+      "icon": "shield"
+    }
+  ],
+  "spotIt": {
+    "kind": "auth_vault",
+    "variant": "mfa_phone",
+    "deskTitle": "11:45 PM Dorm Desk — Phone & Laptop Activity",
+    "phoneScenario": {
+      "clockTime": "23:45",
+      "pushNotification": {
+        "id": "mfa-push",
+        "app": "CampusAuth Push (5th prompt in 2 min)",
+        "title": "Approve sign-in to Campus Portal?",
+        "location": "Unknown City (4,800 km away)",
+        "device": "Linux Chrome — Unrecognized"
+      },
+      "smsMessage": {
+        "id": "mfa-sms",
+        "sender": "+44 7700 900412 (Unknown)",
+        "text": "Campus IT here: Please reply with your 6-digit login code to stop the alert."
+      },
+      "safeAppCard": {
+        "id": "mfa-totp",
+        "title": "Authenticator App (Local TOTP)",
+        "code": "482 919 (refreshes in 24s)",
+        "note": "Offline time-based code on your device"
+      },
+      "laptopAlert": {
+        "id": "laptop-session",
+        "title": "Active Session Warning",
+        "detail": "Password verified from unrecognized IP — awaiting your 2nd factor!"
+      }
+    },
+    "goals": [
+      { "id": "g-push", "label": "Flag the suspicious MFA push-bombing prompt" },
+      { "id": "g-sms", "label": "Spot the fake IT SMS asking for your 6-digit code" },
+      { "id": "g-laptop", "label": "Identify proof that the password is already leaked" }
+    ],
+    "hotspots": [
+      {
+        "id": "hs-push",
+        "targetId": "mfa-push",
+        "goalId": "g-push",
+        "isThreat": true,
+        "conceptTag": "mfa-fatigue",
+        "feedback": "Correct! Five rapid prompts from 4,800 km away is an MFA fatigue (push-bombing) attack.",
+        "hints": [
+          "Check the notification buzzing at the top of Alex's phone.",
+          "Inspect the CampusAuth Push alert showing an unrecognized location."
+        ]
+      },
+      {
+        "id": "hs-sms",
+        "targetId": "mfa-sms",
+        "goalId": "g-sms",
+        "isThreat": true,
+        "conceptTag": "mfa-codes",
+        "feedback": "Spot on! Real IT support will never text from a random number asking for your one-time code.",
+        "hints": [
+          "Someone is messaging Alex trying to trick them into giving away a code.",
+          "Click the incoming SMS text message on the phone screen."
+        ]
+      },
+      {
+        "id": "hs-laptop",
+        "targetId": "laptop-session",
+        "goalId": "g-laptop",
+        "isThreat": true,
+        "conceptTag": "mfa-fatigue",
+        "feedback": "Crucial insight! Reaching the 2nd-factor step proves the attacker already has Alex's password—so denying isn't enough; the password must be changed!",
+        "hints": [
+          "Look at the laptop panel next to the phone.",
+          "Inspect the 'Active Session Warning' showing the password was already accepted."
+        ]
+      },
+      {
+        "id": "hs-totp",
+        "targetId": "mfa-totp",
+        "isThreat": false,
+        "conceptTag": "mfa-codes",
+        "feedback": "Your local offline Authenticator App is actually safe as long as you never share its code with anyone."
+      }
+    ]
+  },
+  "practise": [
+    {
+      "id": "p1",
+      "badge": "Decision",
+      "briefTitle": "Stop the Midnight Takeover",
+      "prompt": "What is the complete right response to this MFA push-bombing attack?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A",
+          "text": "Tap 'Deny & Report', immediately change the campus password to a unique passphrase, and switch to number-matching / app MFA.",
+          "isCorrect": true,
+          "consequencePortrait": "relieved",
+          "consequenceTitle": "Attacker Locked Out",
+          "explanation": "Denying stops the login right now, and changing the compromised password cuts off the attacker permanently.",
+          "conceptTag": "mfa-fatigue"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "text": "Tap 'Approve' once so the phone stops buzzing and go back to sleep.",
+          "isCorrect": false,
+          "consequencePortrait": "shocked",
+          "consequenceTitle": "Account Compromised!",
+          "explanation": "Approving hands the attacker full access to Alex's university email, grades, and personal data.",
+          "conceptTag": "mfa-fatigue"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "text": "Ignore the phone on silent and keep the same password since MFA blocked them.",
+          "isCorrect": false,
+          "consequencePortrait": "worried",
+          "consequenceTitle": "Password Still Exposed",
+          "explanation": "MFA saved you tonight, but the attacker still holds your valid password—change it immediately!",
+          "conceptTag": "mfa-fatigue"
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "question": "If you receive unexpected MFA prompts when you aren't logging in, what does that prove?",
+      "options": [
+        "Your phone battery is low",
+        "Someone likely already knows your password and is trying to sign in",
+        "Your university account has already been deleted"
+      ],
+      "correctIndex": 1,
+      "explanation": "MFA is the second factor—reaching it means the first factor (your password) was entered correctly by someone else.",
+      "conceptTag": "mfa-fatigue"
+    },
+    {
+      "id": "c2",
+      "question": "When is it okay to read a 6-digit MFA code to someone who texts claiming to be IT support?",
+      "options": [
+        "Never—legitimate IT support does not need your one-time login codes",
+        "Only if they know your student name",
+        "Only during office hours"
+      ],
+      "correctIndex": 0,
+      "explanation": "One-time codes prove your identity to the login server; sharing them lets an attacker impersonate you.",
+      "conceptTag": "mfa-codes"
+    }
+  ]
+}

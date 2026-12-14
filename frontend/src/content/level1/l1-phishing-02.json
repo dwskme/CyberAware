@@ -1,0 +1,183 @@
+{
+  "id": "l1-phishing-02",
+  "levelId": 1,
+  "order": 2,
+  "title": "Scholarship Attachment Trap",
+  "topic": "Phishing & Scams",
+  "subtitle": "Inspect email headers, Reply-To spoofing, and double extensions",
+  "isCheckpoint": false,
+  "estimatedMinutes": 4,
+  "scene": {
+    "backdrop": "library",
+    "character": "maya",
+    "characterName": "Maya (Classmate)",
+    "expression": "neutral",
+    "dialogue": "Hey! Someone sent our study group a 'Financial Aid Grant Form' PDF. Does anything look weird about this attachment?",
+    "caseGoalSummary": "Expand the email headers and inspect the attachment to uncover 3 hidden clues."
+  },
+  "learnCards": [
+    {
+      "title": "Double-extension attachments hide malware",
+      "body": "Files named scholarship_form.pdf.exe look like a PDF at a glance, but the final extension (.exe) makes it an executable program.",
+      "tip": "Always check the very last file extension after the final dot.",
+      "icon": "paperclip"
+    },
+    {
+      "title": "Expand headers to check Reply-To & SPF",
+      "body": "Even when a From address looks familiar, expanding headers can reveal a mismatched Reply-To address or a failed SPF security check.",
+      "tip": "SPF FAIL means the sending server was not authorized by that domain.",
+      "icon": "mail"
+    }
+  ],
+  "spotIt": {
+    "kind": "inbox_device",
+    "deviceLabel": "CampusMail — Library Workstation",
+    "fromName": "Financial Aid Office",
+    "fromAddress": "grants@un1v-financial.edu",
+    "replyTo": "payout-desk@fast-claim-now.biz",
+    "spfStatus": "FAIL",
+    "toAddress": "maya.k@university.edu",
+    "timestamp": "Today, 01:42 PM",
+    "subject": "Approved: Spring Semester Grant Packet",
+    "greeting": "Hello Maya,",
+    "bodyParagraphs": [
+      "Congratulations! You have been pre-selected for a $1,200 student support grant.",
+      "Open the attached form immediately and reply with your student ID and bank routing details to release funds."
+    ],
+    "attachment": {
+      "filename": "scholarship_form.pdf.exe",
+      "size": "1.8 MB"
+    },
+    "signature": "Student Aid Services",
+    "goals": [
+      { "id": "g-lookalike", "label": "Spot the misspelled lookalike domain" },
+      { "id": "g-header", "label": "Expand headers and flag Reply-To / SPF failure" },
+      { "id": "g-attach", "label": "Identify the disguised executable attachment" }
+    ],
+    "hotspots": [
+      {
+        "id": "hs-lookalike",
+        "targetId": "from",
+        "goalId": "g-lookalike",
+        "isThreat": true,
+        "conceptTag": "phishing-sender",
+        "feedback": "Nice eye! 'un1v-financial.edu' swaps the letter 'i' for the number '1'—a classic typosquatting domain.",
+        "hints": [
+          "Read every character in the sender's email address carefully.",
+          "Look closely at 'un1v-financial.edu' in the From field."
+        ]
+      },
+      {
+        "id": "hs-replyto",
+        "targetId": "headers",
+        "goalId": "g-header",
+        "isThreat": true,
+        "conceptTag": "phishing-headers",
+        "feedback": "Great detective work! SPF failed and Reply-To redirects answers to 'fast-claim-now.biz'.",
+        "hints": [
+          "Click 'Show Security Headers' to inspect Reply-To and SPF details.",
+          "Click the mismatched Reply-To / SPF FAIL panel inside the expanded headers."
+        ]
+      },
+      {
+        "id": "hs-attach",
+        "targetId": "attachment",
+        "goalId": "g-attach",
+        "isThreat": true,
+        "conceptTag": "phishing-attachment",
+        "feedback": "Caught it! 'scholarship_form.pdf.exe' is actually an executable program disguised as a PDF.",
+        "hints": [
+          "Look at the attached file at the bottom of the message.",
+          "Check the very last extension on 'scholarship_form.pdf.exe'."
+        ]
+      },
+      {
+        "id": "hs-to",
+        "targetId": "to",
+        "isThreat": false,
+        "conceptTag": "phishing-sender",
+        "feedback": "That's Maya's own legitimate email address—look elsewhere for attacker clues."
+      },
+      {
+        "id": "hs-greeting",
+        "targetId": "greeting",
+        "isThreat": false,
+        "conceptTag": "phishing-sender",
+        "feedback": "Using your first name doesn't make an email safe—attackers scrape names from public directories, but the greeting itself isn't the technical indicator here."
+      },
+      {
+        "id": "hs-signature",
+        "targetId": "signature",
+        "isThreat": false,
+        "conceptTag": "phishing-sender",
+        "feedback": "Plain text signatures are easily copied; inspect the headers and attachment instead."
+      }
+    ]
+  },
+  "practise": [
+    {
+      "id": "p1",
+      "badge": "Decision",
+      "briefTitle": "Protect the Study Group",
+      "prompt": "Other students in the group chat received the same email. What's the safest way to help?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A",
+          "text": "Report the email to Campus IT and warn the group chat without forwarding the malicious attachment.",
+          "isCorrect": true,
+          "consequencePortrait": "relieved",
+          "consequenceTitle": "Study Group Protected",
+          "explanation": "Reporting helps IT quarantine the message campus-wide, and warning classmates without forwarding the file prevents accidental execution.",
+          "conceptTag": "phishing-attachment"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "text": "Forward the email and attachment to everyone so they can see what the virus looks like.",
+          "isCorrect": false,
+          "consequencePortrait": "shocked",
+          "consequenceTitle": "Accidental Malware Spread",
+          "explanation": "Forwarding live malicious attachments puts classmates at risk of opening it by mistake—describe the scam or share a screenshot instead.",
+          "conceptTag": "phishing-attachment"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "text": "Download the file first to check if antivirus flags it.",
+          "isCorrect": false,
+          "consequencePortrait": "worried",
+          "consequenceTitle": "Unnecessary Risk",
+          "explanation": "Never download untrusted executables onto your machine—new malware can evade signature scanners.",
+          "conceptTag": "phishing-attachment"
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "question": "What kind of file is 'grant_letter.pdf.exe' on a Windows laptop?",
+      "options": [
+        "A compressed PDF document",
+        "An executable program disguised as a PDF",
+        "A read-only university certificate"
+      ],
+      "correctIndex": 1,
+      "explanation": "The operating system uses the final extension (.exe), meaning running it executes code.",
+      "conceptTag": "phishing-attachment"
+    },
+    {
+      "id": "c2",
+      "question": "What does 'SPF: FAIL' in an email's security headers indicate?",
+      "options": [
+        "The attachment is too large",
+        "The sending server was not authorized by the claimed sender domain",
+        "The recipient's inbox is full"
+      ],
+      "correctIndex": 1,
+      "explanation": "SPF checks whether the sending mail server is allowed to send on behalf of that domain.",
+      "conceptTag": "phishing-headers"
+    }
+  ]
+}

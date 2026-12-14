@@ -1,0 +1,190 @@
+{
+  "id": "l1-phishing-01",
+  "levelId": 1,
+  "order": 1,
+  "title": "Urgent Account Closure",
+  "topic": "Phishing & Scams",
+  "subtitle": "Spot the fake sender, urgency trap, and unsafe link",
+  "isCheckpoint": false,
+  "estimatedMinutes": 4,
+  "scene": {
+    "backdrop": "dorm_day",
+    "character": "alex",
+    "characterName": "Alex (Dormmate)",
+    "expression": "worried",
+    "dialogue": "My university account will be closed in 24 hours! Can you check this email before I click it?",
+    "caseGoalSummary": "Inspect Alex's inbox and find 3 phishing clues before deciding what to do."
+  },
+  "learnCards": [
+    {
+      "title": "Check the real sender domain",
+      "body": "Attackers register lookalike domains such as univ-support.net instead of your official university domain (.edu / .ac).",
+      "tip": "Always read the text after the '@' sign, not just the display name.",
+      "icon": "mail"
+    },
+    {
+      "title": "Urgency is a pressure tactic",
+      "body": "Messages warning 'Act within 24 hours or lose access' try to make you panic and click before verifying.",
+      "tip": "Real IT teams rarely threaten instant account deletion via a single email link.",
+      "icon": "clock"
+    },
+    {
+      "title": "Hover before you click",
+      "body": "A button or link text can say anything—hovering reveals the real destination URL and whether HTTPS is missing.",
+      "tip": "Watch for plain http:// links and unrelated domains like .co or .xyz.",
+      "icon": "link"
+    }
+  ],
+  "spotIt": {
+    "kind": "inbox_device",
+    "deviceLabel": "CampusMail — Alex's Laptop",
+    "fromName": "University IT Helpdesk",
+    "fromAddress": "it-support@univ-support.net",
+    "replyTo": "helpdesk-verify@univ-support.net",
+    "spfStatus": "FAIL",
+    "toAddress": "alex.m@university.edu",
+    "timestamp": "Today, 09:14 AM",
+    "subject": "Account closure notice",
+    "greeting": "Dear Student,",
+    "urgencyBanner": "Act within 24 hours or lose permanent access to your grades and email.",
+    "bodyParagraphs": [
+      "Our automated security sweep detected an unverified login profile on your campus account.",
+      "To prevent immediate deactivation, please confirm your university credentials using the link below."
+    ],
+    "ctaLink": {
+      "label": "Verify your campus account now",
+      "actualUrl": "http://univ-login.co/secure"
+    },
+    "signature": "Campus IT Administration",
+    "goals": [
+      { "id": "g-sender", "label": "Find the fake sender domain" },
+      { "id": "g-urgency", "label": "Spot the artificial urgency threat" },
+      { "id": "g-link", "label": "Inspect the suspicious login link" }
+    ],
+    "hotspots": [
+      {
+        "id": "hs-from",
+        "targetId": "from",
+        "goalId": "g-sender",
+        "isThreat": true,
+        "conceptTag": "phishing-sender",
+        "feedback": "Great catch! 'univ-support.net' is an external lookalike domain—not the official university.edu domain.",
+        "hints": [
+          "Check who actually sent this email at the top of the message.",
+          "Look closely at the domain after '@' in the From address."
+        ]
+      },
+      {
+        "id": "hs-urgency",
+        "targetId": "urgency",
+        "goalId": "g-urgency",
+        "isThreat": true,
+        "conceptTag": "phishing-urgency",
+        "feedback": "Spot on! Threatening account deletion within 24 hours is classic social-engineering pressure.",
+        "hints": [
+          "Look for a line trying to rush Alex into acting without thinking.",
+          "Inspect the highlighted warning banner near the top of the email body."
+        ]
+      },
+      {
+        "id": "hs-link",
+        "targetId": "link",
+        "goalId": "g-link",
+        "isThreat": true,
+        "conceptTag": "phishing-links",
+        "feedback": "Exactly right! The link points to plain 'http://univ-login.co/secure'—unencrypted and unrelated to university.edu.",
+        "hints": [
+          "Hover over the action link in the email to see where it actually goes.",
+          "Inspect the URL destination on the 'Verify your campus account' button."
+        ]
+      },
+      {
+        "id": "hs-to",
+        "targetId": "to",
+        "isThreat": false,
+        "conceptTag": "phishing-sender",
+        "feedback": "That's just Alex's real recipient address (alex.m@university.edu)—not a threat indicator."
+      },
+      {
+        "id": "hs-greeting",
+        "targetId": "greeting",
+        "isThreat": false,
+        "conceptTag": "phishing-urgency",
+        "feedback": "A generic greeting can be worth noticing, but focus on stronger technical clues like sender, urgency, and link destination."
+      },
+      {
+        "id": "hs-signature",
+        "targetId": "signature",
+        "isThreat": false,
+        "conceptTag": "phishing-sender",
+        "feedback": "Anyone can type a polite sign-off text—check the actual sender header and link instead."
+      }
+    ]
+  },
+  "practise": [
+    {
+      "id": "p1",
+      "badge": "Decision",
+      "briefTitle": "Choose Alex's Safe Next Step",
+      "prompt": "You found all three red flags. What should Alex do next?",
+      "options": [
+        {
+          "id": "a",
+          "label": "A",
+          "text": "Open the official university portal from a saved bookmark and report the email as phishing.",
+          "isCorrect": true,
+          "consequencePortrait": "relieved",
+          "consequenceTitle": "Account Safe & Threat Reported",
+          "explanation": "Going directly to a trusted bookmark confirms the account is fine, and reporting helps IT block the sender for other students.",
+          "conceptTag": "phishing-response"
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "text": "Click the link just to see if the login page looks authentic before typing anything.",
+          "isCorrect": false,
+          "consequencePortrait": "shocked",
+          "consequenceTitle": "Risky Exposure",
+          "explanation": "Clicking phishing links confirms your email is active to attackers and can trigger drive-by downloads or convincing spoofed login traps.",
+          "conceptTag": "phishing-links"
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "text": "Reply to the email asking IT if the notice is real.",
+          "isCorrect": false,
+          "consequencePortrait": "worried",
+          "consequenceTitle": "Talking to the Attacker",
+          "explanation": "Replying goes straight to the attacker's inbox—they will simply reassure you and push harder to steal your credentials.",
+          "conceptTag": "phishing-sender"
+        }
+      ]
+    }
+  ],
+  "check": [
+    {
+      "id": "c1",
+      "question": "Which detail most reliably exposes a spoofed login link in an email?",
+      "options": [
+        "The actual destination URL points to an unrelated or plain HTTP domain",
+        "The email includes a blue button",
+        "The message arrived in the morning"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hovering or inspecting the true URL reveals where your credentials would actually be sent.",
+      "conceptTag": "phishing-links"
+    },
+    {
+      "id": "c2",
+      "question": "Why do phishing emails often threaten 'Act within 24 hours'?",
+      "options": [
+        "University servers delete accounts every 24 hours",
+        "Urgency pressures victims to act before verifying the sender",
+        "Email providers require deadlines on official alerts"
+      ],
+      "correctIndex": 1,
+      "explanation": "Artificial urgency short-circuits careful judgement.",
+      "conceptTag": "phishing-urgency"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "rec-phish-sender",
+    "question": "Which part of an email address tells you the real organization domain?",
+    "options": [
+      "The display name before the angle brackets",
+      "The domain directly after the '@' symbol",
+      "The subject line prefix"
+    ],
+    "correctIndex": 1,
+    "explanation": "Display names are easily faked; always inspect the exact domain after '@'.",
+    "conceptTag": "phishing-sender"
+  },
+  {
+    "id": "rec-phish-urgency",
+    "question": "Why do scammers include phrases like 'Act within 24 hours or lose access'?",
+    "options": [
+      "To create panic so you click before double-checking",
+      "Because all IT departments delete accounts overnight",
+      "To improve email deliverability"
+    ],
+    "correctIndex": 0,
+    "explanation": "Artificial urgency is designed to bypass careful judgement.",
+    "conceptTag": "phishing-urgency"
+  },
+  {
+    "id": "rec-phish-links",
+    "question": "Before clicking a button in an email, how can you verify where it really leads?",
+    "options": [
+      "Trust the button label text",
+      "Hover over it to inspect the true destination URL and protocol",
+      "Check if the button is green"
+    ],
+    "correctIndex": 1,
+    "explanation": "The displayed label can hide an unrelated HTTP phishing URL.",
+    "conceptTag": "phishing-links"
+  },
+  {
+    "id": "rec-phish-attach",
+    "question": "What makes 'invoice.pdf.exe' dangerous?",
+    "options": [
+      "It has two dots so it won't open",
+      "Its real file type is an executable program (.exe), not a PDF",
+      "It uses too much disk space"
+    ],
+    "correctIndex": 1,
+    "explanation": "Always read the final extension after the last dot.",
+    "conceptTag": "phishing-attachment"
+  },
+  {
+    "id": "rec-phish-headers",
+    "question": "What is suspicious when 'Reply-To' points to a completely unrelated domain and SPF fails?",
+    "options": [
+      "Replies go to an attacker and the sending server is unauthorized",
+      "The university upgraded its mail servers",
+      "The sender is on mobile Wi-Fi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Header mismatches and SPF failures strongly indicate email spoofing.",
+    "conceptTag": "phishing-headers"
+  },
+  {
+    "id": "rec-pw-reuse",
+    "question": "What risk happens when you reuse the same password on a study app and your campus portal?",
+    "options": [
+      "If the study app leaks passwords, attackers can log into your campus portal",
+      "Your study app logs you out faster",
+      "Your password becomes shorter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Credential stuffing tests leaked passwords across every major service.",
+    "conceptTag": "password-reuse"
+  },
+  {
+    "id": "rec-pw-strength",
+    "question": "What makes a passphrase like 'lantern-river-cobalt-maple' safer than 'Alex2026!'?",
+    "options": [
+      "It contains an exclamation mark",
+      "Long unrelated words are vastly harder to crack and avoid personal info",
+      "It is shorter to type"
+    ],
+    "correctIndex": 1,
+    "explanation": "Length and randomness beat short personal patterns.",
+    "conceptTag": "password-strength"
+  },
+  {
+    "id": "rec-mfa-fatigue",
+    "question": "After denying unexpected midnight MFA prompts, what must you do next?",
+    "options": [
+      "Nothing, MFA handled it forever",
+      "Change your password immediately because someone already has it",
+      "Disable MFA so the buzzing stops"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unexpected MFA prompts mean your password has been compromised.",
+    "conceptTag": "mfa-fatigue"
+  },
+  {
+    "id": "rec-mitm-cert",
+    "question": "You see 'cert=invalid' on a café Wi-Fi login page. What is the safest response?",
+    "options": [
+      "Click 'Proceed anyway' just once",
+      "Stop, disconnect from the untrusted Wi-Fi, and use mobile data or a trusted VPN",
+      "Refresh the page until it goes away"
+    ],
+    "correctIndex": 1,
+    "explanation": "Invalid certificates on public Wi-Fi often indicate an active Man-in-the-Middle proxy.",
+    "conceptTag": "mitm-cert"
+  }
+]
