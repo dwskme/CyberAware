@@ -45,12 +45,12 @@ export const FieldGuideDrawer: React.FC<FieldGuideDrawerProps> = ({
         <div className="p-5 space-y-4 overflow-y-auto flex-1">
           {cards.map((card, i) => (
             <div key={i} className="p-4 rounded-2xl border-2 border-slate-200 bg-white space-y-2">
-              <h4 className="font-display font-bold text-campus-navy text-sm">
+              <h4 className="font-display font-bold text-campus-navy text-base">
                 {i + 1}. {card.title}
               </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">{card.body}</p>
+              <p className="text-sm text-slate-700 leading-relaxed">{card.body}</p>
               {card.tip && (
-                <div className="flex items-start gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium">
+                <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 font-semibold">
                   <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span>{card.tip}</span>
                 </div>

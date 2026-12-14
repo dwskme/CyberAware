@@ -150,14 +150,14 @@ export const LevelMap: React.FC = () => {
         </svg>
 
         {/* Top-Left Floating World Banner */}
-        <div className="absolute top-4 left-4 z-20 hidden sm:flex items-center gap-3 bg-[#0F2235]/90 backdrop-blur text-white px-4 py-2.5 rounded-2xl border-2 border-white/15 shadow-lg">
-          <CharacterPortrait character="player" expression="relieved" size={44} className="border-teal-400/50" />
+        <div className="absolute top-4 left-4 z-20 hidden sm:flex items-center gap-3 bg-[#0F2235]/95 backdrop-blur text-white px-4 py-3 rounded-2xl border-2 border-white/20 shadow-lg">
+          <CharacterPortrait character="player" expression="relieved" size={48} className="border-teal-400/50" />
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-widest text-teal-300">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-teal-300">
               Campus World Map · {user?.nickname}
             </p>
-            <p className="font-game text-sm font-bold">
-              Tap a campus building to launch cases!
+            <p className="font-game text-base font-bold">
+              Click any campus building to open its cases
             </p>
           </div>
         </div>
@@ -202,10 +202,10 @@ export const LevelMap: React.FC = () => {
               </svg>
 
               {/* Building Nameplate */}
-              <div className="-mt-2 px-3.5 py-1.5 rounded-2xl bg-[#0F2235] text-white border-2 border-teal-400 shadow-lg text-center">
-                <p className="font-game text-xs sm:text-sm font-bold leading-tight">Dorm &amp; Campus Hub</p>
-                <p className="text-[11px] font-bold text-amber-300 flex items-center justify-center gap-1 mt-0.5">
-                  <Star className="w-3 h-3 fill-amber-300" /> {l1Stars}/15 · Level 1
+              <div className="-mt-2 px-4 py-2 rounded-2xl bg-[#0F2235] text-white border-2 border-teal-400 shadow-lg text-center">
+                <p className="font-game text-sm sm:text-base font-bold leading-tight">Dorm &amp; Campus Hub</p>
+                <p className="text-xs font-bold text-amber-300 flex items-center justify-center gap-1 mt-0.5">
+                  <Star className="w-3.5 h-3.5 fill-amber-300" /> {l1Stars}/15 · Level 1
                 </p>
               </div>
             </div>
@@ -245,12 +245,12 @@ export const LevelMap: React.FC = () => {
                 <circle cx="128" cy="92" r="2.5" fill="#FBBF24" />
               </svg>
 
-              <div className={`-mt-2 px-3.5 py-1.5 rounded-2xl bg-[#0F2235] text-white border-2 shadow-lg text-center ${l2Unlocked ? 'border-indigo-400' : 'border-slate-500'}`}>
-                <p className="font-game text-xs sm:text-sm font-bold leading-tight">Campus Café</p>
-                <p className="text-[11px] font-bold text-indigo-300 flex items-center justify-center gap-1 mt-0.5">
+              <div className={`-mt-2 px-4 py-2 rounded-2xl bg-[#0F2235] text-white border-2 shadow-lg text-center ${l2Unlocked ? 'border-indigo-400' : 'border-slate-500'}`}>
+                <p className="font-game text-sm sm:text-base font-bold leading-tight">Campus Café</p>
+                <p className="text-xs font-bold text-indigo-200 flex items-center justify-center gap-1 mt-0.5">
                   {l2Unlocked ? (
                     <>
-                      <Star className="w-3 h-3 fill-amber-300 text-amber-300" /> {l2Stars}/3 · Level 2
+                      <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" /> {l2Stars}/3 · Level 2
                     </>
                   ) : (
                     'Pass L1 Checkpoint or Demo'
@@ -373,13 +373,13 @@ export const LevelMap: React.FC = () => {
                 {/* Drawer Header */}
                 <div className="p-5 bg-[#0F2235] text-white flex items-start justify-between gap-3">
                   <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-teal-300">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-teal-300">
                       {selectedZone.tier}
                     </span>
-                    <h2 className="font-game text-xl font-bold mt-0.5">
+                    <h2 className="font-game text-2xl font-bold mt-0.5">
                       {selectedZone.name}
                     </h2>
-                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                    <p className="text-sm text-slate-200 mt-1 leading-relaxed">
                       {selectedZone.description}
                     </p>
                   </div>
@@ -396,17 +396,17 @@ export const LevelMap: React.FC = () => {
                 {/* Drawer Body */}
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
                   {selectedZone.id === 1 && (
-                    <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200">
-                      <div className="text-xs">
-                        <p className="font-extrabold text-indigo-900">
+                    <div className="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200">
+                      <div className="text-sm">
+                        <p className="font-extrabold text-indigo-950">
                           Level 1 Pre-Test {l1PreDone ? `(${tests[1].pre!.score}/${tests[1].pre!.total})` : '(5 Quick Qs)'}
                         </p>
-                        <p className="text-indigo-700/80 text-[11px]">Baseline check before starting cases</p>
+                        <p className="text-indigo-800 text-xs mt-0.5">Baseline check before starting cases</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => openPreTest(1)}
-                        className="px-3 py-1.5 rounded-xl btn-arcade-indigo font-game text-xs font-bold shrink-0"
+                        className="px-3.5 py-2 rounded-xl btn-arcade-indigo font-game text-sm font-bold shrink-0"
                       >
                         {l1PreDone ? 'Retake' : 'Start'}
                       </button>
@@ -461,14 +461,14 @@ export const LevelMap: React.FC = () => {
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
                                   Case {lesson.levelId}.{lesson.order} · {lesson.topic}
                                 </span>
                                 <div className="flex items-center gap-0.5">
                                   {[1, 2, 3].map((s) => (
                                     <Star
                                       key={s}
-                                      className={`w-3.5 h-3.5 ${
+                                      className={`w-4 h-4 ${
                                         (prog?.bestStars ?? 0) >= s
                                           ? 'fill-amber-400 text-amber-500'
                                           : 'text-slate-300'
@@ -477,10 +477,10 @@ export const LevelMap: React.FC = () => {
                                   ))}
                                 </div>
                               </div>
-                              <p className="font-game font-bold text-campus-navy text-sm truncate">
+                              <p className="font-game font-bold text-campus-navy text-base truncate mt-0.5">
                                 {lesson.title}
                               </p>
-                              <p className="text-[11px] text-slate-500 truncate">{lesson.subtitle}</p>
+                              <p className="text-xs text-slate-600 truncate mt-0.5">{lesson.subtitle}</p>
                             </div>
                             {passed && <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />}
                           </button>

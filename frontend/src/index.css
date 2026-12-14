@@ -5,10 +5,34 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    font-size: 16px;
+  }
+
   body {
     background-color: #0b1929;
     color: #0f2235;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud,
+  .animate-cloud-slow,
+  .animate-float-bob,
+  .animate-shield-shake,
+  .hint-target-ring,
+  .react-flow__edge.animated path {
+    animation: none !important;
   }
 }
 

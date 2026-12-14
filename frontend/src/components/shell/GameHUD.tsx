@@ -63,24 +63,24 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
 
   return (
     <header className="shrink-0 z-40 bg-[#0F2235] border-b-4 border-[#08131E] text-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 h-[70px] flex items-center justify-between gap-2.5">
         {/* Left: Game Brand or Return to Campus Map */}
         <div className="flex items-center gap-2.5 min-w-0">
           {lessonHud ? (
             <button
               type="button"
               onClick={returnToMap}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-arcade-navy text-xs font-extrabold shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-arcade-navy text-sm font-extrabold shrink-0"
             >
               <ArrowLeft className="w-4 h-4 text-teal-300" /> Campus Map
             </button>
           ) : (
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-teal-500 border-b-4 border-teal-700 text-[#0F2235] flex items-center justify-center shadow">
+              <div className="w-10 h-10 rounded-xl bg-teal-500 border-b-4 border-teal-700 text-[#0F2235] flex items-center justify-center shadow">
                 <Shield className="w-5 h-5 fill-current" />
               </div>
               <div className="leading-tight">
-                <span className="font-game font-bold text-xl tracking-tight text-white">
+                <span className="font-game font-bold text-2xl tracking-tight text-white">
                   Cyber<span className="text-teal-300">Aware</span>
                 </span>
               </div>
@@ -89,10 +89,10 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
 
           {lessonHud && (
             <div className="hidden md:block truncate pl-1">
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-teal-300">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-teal-300">
                 Zone {lessonHud.levelId} Mission
               </p>
-              <p className="font-game font-bold text-sm text-white truncate">
+              <p className="font-game font-bold text-base text-white truncate">
                 {lessonHud.lessonTitle}
               </p>
             </div>
@@ -103,10 +103,11 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
         <div className="flex items-center gap-2 sm:gap-3">
           {/* 5-Shield Pool */}
           <div
-            className={`flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#162F48] border-2 border-[#23476A] ${
+            className={`flex items-center gap-1 px-3 py-2 rounded-xl bg-[#162F48] border-2 border-[#23476A] ${
               shaking ? 'animate-shield-shake border-red-400 bg-red-950/60' : ''
             }`}
             title={`Level ${lvlId} Shields: ${lives}/5`}
+            aria-label={`Level ${lvlId} Shields: ${lives} of 5 remaining`}
           >
             {[1, 2, 3, 4, 5].map((n) => (
               <Shield
@@ -118,25 +119,25 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
                 }`}
               />
             ))}
-            <span className="ml-1 font-game text-xs font-bold text-emerald-200">{lives}/5</span>
+            <span className="ml-1 font-game text-sm font-bold text-emerald-100">{lives}/5</span>
           </div>
 
           {!lessonHud && (
-            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#162F48] border-2 border-[#23476A]">
+            <div className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#162F48] border-2 border-[#23476A]">
               <Star className="w-4 h-4 fill-amber-400 text-amber-300" />
-              <span className="font-game text-xs font-bold text-amber-200">{totalStars} Stars</span>
+              <span className="font-game text-sm font-bold text-amber-100">{totalStars} Stars</span>
             </div>
           )}
 
           {lessonHud && (
             <>
-              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-950 border-2 border-indigo-500/60 text-indigo-200 font-game text-xs font-bold">
+              <div className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-950 border-2 border-indigo-400/70 text-indigo-100 font-game text-sm font-bold">
                 <span>{lessonHud.score} PTS</span>
               </div>
 
               {lessonHud.goalsTotal > 0 && (
-                <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-950 border-2 border-teal-500/50 text-teal-200 font-game text-xs font-bold">
-                  <Target className="w-3.5 h-3.5 text-teal-300" />
+                <div className="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-950 border-2 border-teal-400/60 text-teal-100 font-game text-sm font-bold">
+                  <Target className="w-4 h-4 text-teal-300" />
                   <span>
                     {lessonHud.goalsCompleted}/{lessonHud.goalsTotal} Clues
                   </span>
@@ -146,7 +147,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
               <button
                 type="button"
                 onClick={lessonHud.onOpenFieldGuide}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-arcade-navy text-xs font-extrabold"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-arcade-navy text-sm font-extrabold"
                 title="Open Field Guide rules"
               >
                 <BookOpen className="w-4 h-4 text-teal-300" />
@@ -157,7 +158,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
                 <button
                   type="button"
                   onClick={lessonHud.onRequestHint}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-arcade-amber text-xs font-extrabold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-arcade-amber text-sm font-extrabold"
                   title="Get a 2-tier hint (-2 pts, never costs a shield)"
                 >
                   <Lightbulb className="w-4 h-4" />
@@ -175,14 +176,14 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
               <button
                 type="button"
                 onClick={toggleDemoMode}
-                className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold transition ${
                   demoMode
                     ? 'btn-arcade-indigo'
-                    : 'btn-arcade-navy text-slate-200'
+                    : 'btn-arcade-navy text-slate-100'
                 }`}
                 title="Toggle Presenter Demo Mode (unlocks all v1 cases)"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-4 h-4" />
                 {demoMode ? 'Demo: All Open' : 'Demo Mode'}
               </button>
 
@@ -190,10 +191,10 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
                 <a
                   href="/api/export/evaluation.csv?key=cyberaware-eval"
                   download="cyberaware_evaluation.csv"
-                  className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl btn-arcade-navy text-xs font-extrabold text-teal-200"
+                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl btn-arcade-navy text-sm font-extrabold text-teal-200"
                   title="Download anonymized Pre/Post test & survey CSV"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-4 h-4" />
                   Eval CSV
                 </a>
               )}
@@ -203,23 +204,24 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
           <button
             type="button"
             onClick={toggleMute}
-            className="p-2 rounded-xl btn-arcade-navy text-slate-200"
+            className="p-2.5 rounded-xl btn-arcade-navy text-slate-100"
             title={muted ? 'Unmute gentle SFX' : 'Mute SFX'}
             aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
           >
-            {muted ? <VolumeX className="w-4 h-4 text-slate-400" /> : <Volume2 className="w-4 h-4 text-teal-300" />}
+            {muted ? <VolumeX className="w-4 h-4 text-slate-300" /> : <Volume2 className="w-4 h-4 text-teal-300" />}
           </button>
 
           {user && !lessonHud && (
-            <div className="flex items-center gap-2 pl-1.5 border-l border-white/10">
-              <span className="hidden sm:inline font-game text-xs font-bold text-teal-200 max-w-[96px] truncate">
+            <div className="flex items-center gap-2 pl-2 border-l border-white/15">
+              <span className="hidden sm:inline font-game text-sm font-bold text-teal-200 max-w-[110px] truncate">
                 {user.nickname}
               </span>
               <button
                 type="button"
                 onClick={logout}
-                className="p-2 rounded-xl btn-arcade-navy text-slate-300 hover:text-red-300"
+                className="p-2.5 rounded-xl btn-arcade-navy text-slate-200 hover:text-red-300"
                 title="Switch Player"
+                aria-label="Switch Player"
               >
                 <LogOut className="w-4 h-4" />
               </button>

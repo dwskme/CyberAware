@@ -72,24 +72,24 @@ export const InboxDeviceStage: React.FC<InboxDeviceStageProps> = ({
       <div className="flex-1 bg-white rounded-b-2xl p-4 sm:p-5 overflow-y-auto flex flex-col justify-between gap-3 relative">
         <div className="space-y-3">
           {/* Subject & Timestamp */}
-          <div className="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-slate-100">
-            <h3 className="font-display font-extrabold text-campus-navy text-base sm:text-lg">
+          <div className="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-slate-200">
+            <h3 className="font-display font-extrabold text-campus-navy text-lg sm:text-xl">
               {evidence.subject}
             </h3>
-            <span className="text-[11px] font-semibold text-slate-400">{evidence.timestamp}</span>
+            <span className="text-xs font-semibold text-slate-600">{evidence.timestamp}</span>
           </div>
 
           {/* Sender / To / Headers */}
-          <div className="space-y-1.5 text-xs">
+          <div className="space-y-2 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => trigger('from')}
-                className={`text-left px-2.5 py-1.5 rounded-xl border border-slate-200 transition flex items-center gap-2 ${ringClass('from')}`}
+                className={`text-left px-3 py-2 rounded-xl border border-slate-300 transition flex items-center gap-2 ${ringClass('from')}`}
               >
-                <span className="font-bold text-slate-500">From:</span>
+                <span className="font-bold text-slate-600">From:</span>
                 <span className="font-bold text-campus-navy">{evidence.fromName}</span>
-                <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-800">
+                <code className="font-mono text-xs sm:text-sm px-2 py-0.5 rounded bg-slate-100 text-slate-900">
                   &lt;{evidence.fromAddress}&gt;
                 </code>
                 {isTargetFound('from') && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
@@ -99,14 +99,14 @@ export const InboxDeviceStage: React.FC<InboxDeviceStageProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowHeaders((v) => !v)}
-                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition inline-flex items-center gap-1 ${
+                  className={`px-3 py-2 rounded-xl text-xs font-bold border transition inline-flex items-center gap-1 ${
                     highlightedTargetId === 'headers' && !showHeaders
-                      ? 'hint-target-ring bg-amber-50 border-amber-400 text-amber-900'
-                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
+                      ? 'hint-target-ring bg-amber-50 border-amber-400 text-amber-950'
+                      : 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800'
                   }`}
                 >
                   {showHeaders ? 'Hide Security Headers' : 'Show Security Headers'}
-                  {showHeaders ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  {showHeaders ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
               )}
             </div>
@@ -115,7 +115,7 @@ export const InboxDeviceStage: React.FC<InboxDeviceStageProps> = ({
               <button
                 type="button"
                 onClick={() => trigger('to')}
-                className={`text-left px-2.5 py-1 rounded-lg transition text-slate-500 ${ringClass('to')}`}
+                className={`text-left px-2.5 py-1 rounded-lg transition text-slate-700 ${ringClass('to')}`}
               >
                 <span className="font-semibold">To:</span> {evidence.toAddress}
               </button>
@@ -125,7 +125,7 @@ export const InboxDeviceStage: React.FC<InboxDeviceStageProps> = ({
               <button
                 type="button"
                 onClick={() => trigger('headers')}
-                className={`w-full text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 font-mono text-[11px] space-y-1 transition ${ringClass('headers')}`}
+                className={`w-full text-left p-3 rounded-xl border border-slate-300 bg-slate-50 font-mono text-xs sm:text-sm space-y-1.5 transition ${ringClass('headers')}`}
               >
                 {evidence.replyTo && (
                   <div className="flex items-center justify-between gap-2">
@@ -169,7 +169,7 @@ export const InboxDeviceStage: React.FC<InboxDeviceStageProps> = ({
           )}
 
           {/* Greeting & Body */}
-          <div className="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div className="space-y-2.5 text-sm sm:text-base text-slate-800 leading-relaxed">
             <button
               type="button"
               onClick={() => trigger('greeting')}
@@ -243,8 +243,8 @@ export const InboxDeviceStage: React.FC<InboxDeviceStageProps> = ({
 
         {/* Bottom-left Browser URL Preview Tooltip on hover */}
         {hoveredUrl && (
-          <div className="sticky bottom-0 left-0 self-start mt-2 px-3 py-1 rounded-lg bg-campus-navy text-amber-300 font-mono text-[11px] shadow flex items-center gap-1.5">
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
+          <div className="sticky bottom-0 left-0 self-start mt-2 px-3.5 py-1.5 rounded-lg bg-campus-navy text-amber-200 font-mono text-xs sm:text-sm shadow flex items-center gap-1.5">
+            <ShieldAlert className="w-4 h-4 text-amber-300" />
             <span>Link preview: {hoveredUrl}</span>
           </div>
         )}

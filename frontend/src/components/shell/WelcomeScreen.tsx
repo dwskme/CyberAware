@@ -34,7 +34,7 @@ export const WelcomeScreen: React.FC = () => {
   };
 
   return (
-    <div className="h-screen w-screen overflow-hidden relative bg-gradient-to-b from-[#0A192F] via-[#122B49] to-[#164A5B] flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen w-screen overflow-y-auto relative bg-gradient-to-b from-[#0A192F] via-[#122B49] to-[#164A5B] flex flex-col items-center justify-center p-4 sm:p-6">
       {/* Illustrated 2D Campus Skyline Backdrop */}
       <svg
         className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none opacity-85"
@@ -122,7 +122,7 @@ export const WelcomeScreen: React.FC = () => {
             </p>
           </motion.div>
 
-          <p className="text-slate-200/90 text-sm leading-relaxed max-w-md mx-auto md:mx-0">
+          <p className="text-slate-100 text-base leading-relaxed max-w-md mx-auto md:mx-0">
             Explore an interactive 2D campus, investigate realistic phishing emails, crack weak password habits, stop midnight MFA attacks, and uncover café Wi-Fi hijackers.
           </p>
 
@@ -161,11 +161,11 @@ export const WelcomeScreen: React.FC = () => {
                 setTab('guest');
                 setError(null);
               }}
-              className={`py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 transition ${
-                tab === 'guest' ? 'bg-white text-campus-navy shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              className={`py-2.5 rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5 transition ${
+                tab === 'guest' ? 'bg-white text-campus-navy shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Compass className="w-3.5 h-3.5" /> Quick Play
+              <Compass className="w-4 h-4" /> Quick Play
             </button>
             <button
               type="button"
@@ -173,11 +173,11 @@ export const WelcomeScreen: React.FC = () => {
                 setTab('login');
                 setError(null);
               }}
-              className={`py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 transition ${
-                tab === 'login' ? 'bg-white text-campus-navy shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              className={`py-2.5 rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5 transition ${
+                tab === 'login' ? 'bg-white text-campus-navy shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <LogIn className="w-3.5 h-3.5" /> Sign In
+              <LogIn className="w-4 h-4" /> Sign In
             </button>
             <button
               type="button"
@@ -185,18 +185,18 @@ export const WelcomeScreen: React.FC = () => {
                 setTab('register');
                 setError(null);
               }}
-              className={`py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 transition ${
-                tab === 'register' ? 'bg-white text-campus-navy shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              className={`py-2.5 rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5 transition ${
+                tab === 'register' ? 'bg-white text-campus-navy shadow-sm' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <UserPlus className="w-3.5 h-3.5" /> Register
+              <UserPlus className="w-4 h-4" /> Register
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3.5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {tab !== 'login' && (
               <div>
-                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                   Player Tag
                 </label>
                 <input
@@ -205,7 +205,7 @@ export const WelcomeScreen: React.FC = () => {
                   onChange={(e) => setNickname(e.target.value)}
                   placeholder="Enter your name (e.g. Samir)"
                   required={tab === 'register'}
-                  className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-campus-teal focus:outline-none text-sm font-bold bg-white"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-campus-teal text-base font-semibold bg-white text-campus-navy"
                 />
               </div>
             )}
@@ -213,7 +213,7 @@ export const WelcomeScreen: React.FC = () => {
             {tab !== 'guest' && (
               <>
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                     Email
                   </label>
                   <input
@@ -222,11 +222,11 @@ export const WelcomeScreen: React.FC = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@university.edu"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-campus-teal focus:outline-none text-sm font-semibold bg-white"
+                    className="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-campus-teal text-base font-semibold bg-white text-campus-navy"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
                     Passphrase
                   </label>
                   <input
@@ -236,26 +236,26 @@ export const WelcomeScreen: React.FC = () => {
                     placeholder="At least 6 characters"
                     minLength={6}
                     required
-                    className="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-campus-teal focus:outline-none text-sm font-semibold bg-white"
+                    className="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-campus-teal text-base font-semibold bg-white text-campus-navy"
                   />
                 </div>
               </>
             )}
 
             {tab === 'guest' && (
-              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-indigo-50 border-2 border-indigo-200 cursor-pointer">
+              <label className="flex items-start gap-3 p-3.5 rounded-xl bg-indigo-50 border-2 border-indigo-200 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={enableDemo}
                   onChange={(e) => setEnableDemo(e.target.checked)}
-                  className="mt-0.5 rounded text-campus-indigo focus:ring-campus-indigo"
+                  className="mt-1 w-4 h-4 rounded text-campus-indigo focus:ring-campus-indigo"
                 />
-                <div className="text-xs">
-                  <span className="font-extrabold text-indigo-900 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                <div className="text-sm">
+                  <span className="font-extrabold text-indigo-950 flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-indigo-600" />
                     Presenter Demo Mode (Unlock All Cases)
                   </span>
-                  <p className="text-indigo-700/80 mt-0.5 leading-snug">
+                  <p className="text-indigo-900/80 text-xs mt-0.5 leading-relaxed">
                     Opens all Level 1 missions and the Level 2 Café Wi-Fi MITM Showcase immediately.
                   </p>
                 </div>

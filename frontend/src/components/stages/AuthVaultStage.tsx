@@ -116,8 +116,8 @@ export const AuthVaultStage: React.FC<AuthVaultStageProps> = ({
                   </span>
                   {isTargetFound(note.id) && <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />}
                 </div>
-                <p className="font-mono font-bold text-xs sm:text-sm break-words">{note.content}</p>
-                <p className="text-[11px] opacity-75 mt-1">{note.subtext}</p>
+                <p className="font-mono font-bold text-sm sm:text-base break-words">{note.content}</p>
+                <p className="text-xs opacity-90 mt-1">{note.subtext}</p>
               </button>
             ))}
           </div>
@@ -155,17 +155,17 @@ export const AuthVaultStage: React.FC<AuthVaultStageProps> = ({
                 />
 
                 {/* Live Strength Criteria */}
-                <div className="space-y-1.5 text-[11px] font-semibold">
-                  <div className={`flex items-center gap-1.5 ${hasLength ? 'text-emerald-700' : 'text-slate-400'}`}>
-                    <CheckCircle2 className="w-3.5 h-3.5" />
+                <div className="space-y-1.5 text-xs font-semibold">
+                  <div className={`flex items-center gap-1.5 ${hasLength ? 'text-emerald-700' : 'text-slate-600'}`}>
+                    <CheckCircle2 className="w-4 h-4" />
                     At least {challenge.minLength} characters ({trimmed.length}/{challenge.minLength})
                   </div>
-                  <div className={`flex items-center gap-1.5 ${hasWords ? 'text-emerald-700' : 'text-slate-400'}`}>
-                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  <div className={`flex items-center gap-1.5 ${hasWords ? 'text-emerald-700' : 'text-slate-600'}`}>
+                    <CheckCircle2 className="w-4 h-4" />
                     At least {challenge.minWords} separate words ({words.length}/{challenge.minWords})
                   </div>
-                  <div className={`flex items-center gap-1.5 ${!hasForbidden && trimmed.length > 0 ? 'text-emerald-700' : 'text-slate-400'}`}>
-                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  <div className={`flex items-center gap-1.5 ${!hasForbidden && trimmed.length > 0 ? 'text-emerald-700' : 'text-slate-600'}`}>
+                    <CheckCircle2 className="w-4 h-4" />
                     No personal info or leaked patterns (Alex, 2026, password)
                   </div>
                 </div>
@@ -225,8 +225,8 @@ export const AuthVaultStage: React.FC<AuthVaultStageProps> = ({
               <span>{phone.pushNotification.app}</span>
               {isTargetFound(phone.pushNotification.id) && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
             </div>
-            <p className="font-bold text-xs">{phone.pushNotification.title}</p>
-            <p className="text-[11px] text-red-200">
+            <p className="font-bold text-sm">{phone.pushNotification.title}</p>
+            <p className="text-xs text-red-100">
               {phone.pushNotification.location} · {phone.pushNotification.device}
             </p>
           </button>
@@ -237,13 +237,13 @@ export const AuthVaultStage: React.FC<AuthVaultStageProps> = ({
             onClick={() => trigger(phone.smsMessage.id)}
             className={`w-full text-left p-3 rounded-2xl bg-amber-950/70 border-2 border-amber-400/60 text-amber-50 space-y-1 transition ${ringClass(phone.smsMessage.id)}`}
           >
-            <div className="flex items-center justify-between text-[10px] font-extrabold text-amber-300">
+            <div className="flex items-center justify-between text-xs font-extrabold text-amber-200">
               <span className="flex items-center gap-1">
-                <MessageSquareWarning className="w-3 h-3" /> SMS · {phone.smsMessage.sender}
+                <MessageSquareWarning className="w-3.5 h-3.5" /> SMS · {phone.smsMessage.sender}
               </span>
               {isTargetFound(phone.smsMessage.id) && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
             </div>
-            <p className="text-[11px] leading-snug">{phone.smsMessage.text}</p>
+            <p className="text-xs sm:text-sm leading-snug">{phone.smsMessage.text}</p>
           </button>
 
           {/* Safe Local TOTP Card (Decoy) */}

@@ -191,12 +191,12 @@ export const NetworkFlowStage: React.FC<NetworkFlowStageProps> = ({
       </div>
 
       {/* Bottom Synchronized ARP / HTTP Log Strip */}
-      <div className="rounded-2xl bg-[#091522] border border-slate-700/90 p-2.5 space-y-1">
-        <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-teal-400 px-1.5">
+      <div className="rounded-2xl bg-[#091522] border border-slate-700/90 p-3 space-y-1.5">
+        <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-teal-300 px-1.5">
           <span className="flex items-center gap-1.5">
-            <Terminal className="w-3.5 h-3.5" /> Live Network Capture Log (click suspicious entries)
+            <Terminal className="w-4 h-4" /> Live Network Capture Log (click suspicious entries)
           </span>
-          <span className="text-slate-400">{evidence.certDetail}</span>
+          <span className="text-slate-300 hidden sm:inline">{evidence.certDetail}</span>
         </div>
 
         <div className="space-y-1">
@@ -208,19 +208,19 @@ export const NetworkFlowStage: React.FC<NetworkFlowStageProps> = ({
                 key={line.id}
                 type="button"
                 onClick={() => trigger(line.id)}
-                className={`w-full text-left px-2.5 py-1.5 rounded-lg font-mono text-[11px] flex items-center justify-between gap-2 transition ${
+                className={`w-full text-left px-3 py-2 rounded-lg font-mono text-xs sm:text-sm flex items-center justify-between gap-2 transition ${
                   found
-                    ? 'bg-emerald-950/80 text-emerald-300 ring-1 ring-emerald-500'
+                    ? 'bg-emerald-950/90 text-emerald-200 ring-1 ring-emerald-400'
                     : hinted
-                      ? 'hint-target-ring bg-amber-950/70 text-amber-200'
-                      : 'text-slate-200 hover:bg-slate-800/90'
+                      ? 'hint-target-ring bg-amber-950/80 text-amber-100'
+                      : 'text-slate-100 hover:bg-slate-800/90'
                 }`}
               >
                 <span className="truncate">
-                  <span className="text-slate-500 mr-2">{line.timestamp}</span>
+                  <span className="text-slate-400 mr-2">{line.timestamp}</span>
                   {line.text}
                 </span>
-                {found && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                {found && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
               </button>
             );
           })}
