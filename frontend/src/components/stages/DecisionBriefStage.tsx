@@ -24,13 +24,18 @@ export const DecisionBriefStage: React.FC<DecisionBriefStageProps> = ({
 }) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
+  // Wrong options already picked: each one may cost a shield only once.
+  const [triedWrongIds, setTriedWrongIds] = useState<string[]>([]);
 
   const selectedOption = step.options.find((o) => o.id === selectedId);
 
   const handleSelect = (optId: string) => {
-    if (solved) return;
+    if (solved || triedWrongIds.includes(optId)) return;
     const opt = step.options.find((o) => o.id === optId);
     if (!opt) return;
+    if (!opt.isCorrect) {
+      setTriedWrongIds((ids) => [...ids, optId]);
+    }
     setSelectedId(optId);
     onChoiceResult({ isCorrect: opt.isCorrect, conceptTag: opt.conceptTag });
     if (opt.isCorrect) {
@@ -71,8 +76,12 @@ export const DecisionBriefStage: React.FC<DecisionBriefStageProps> = ({
       <div className="grid sm:grid-cols-3 gap-3.5">
         {step.options.map((opt) => {
           const isSelected = selectedId === opt.id;
+          const alreadyTriedWrong = triedWrongIds.includes(opt.id);
           let cardClass =
             'border-slate-200 bg-white hover:border-campus-teal hover:bg-teal-50/30';
+          if (alreadyTriedWrong && !isSelected) {
+            cardClass = 'border-red-200 bg-red-50/40 opacity-60 cursor-not-allowed';
+          }
           if (isSelected) {
             cardClass = opt.isCorrect
               ? 'border-emerald-500 bg-emerald-50/80 ring-2 ring-emerald-200'
@@ -83,7 +92,7 @@ export const DecisionBriefStage: React.FC<DecisionBriefStageProps> = ({
             <button
               key={opt.id}
               type="button"
-              disabled={solved && !isSelected}
+              disabled={(solved && !isSelected) || alreadyTriedWrong}
               onClick={() => handleSelect(opt.id)}
               className={`text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-3 ${cardClass}`}
             >

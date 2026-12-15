@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ClipboardCheck, ArrowRight, Sparkles, ArrowLeft } from 'lucide-react';
 import { LEVEL_TESTS } from '../../content';
 import { useGameStore } from '../../store/useGameStore';
 import { GameHUD } from '../shell/GameHUD';
+import { shuffleQuestion } from '../../utils/shuffle';
 
 interface PrePostTestViewProps {
   levelId: number;
@@ -12,6 +13,12 @@ interface PrePostTestViewProps {
 export const PrePostTestView: React.FC<PrePostTestViewProps> = ({ levelId, phase }) => {
   const { submitLevelTest, returnToMap, openSurvey } = useGameStore();
   const spec = LEVEL_TESTS[levelId];
+  // Shuffled once per attempt; answers are stored as the option's original index
+  // so pre/post results remain comparable in the evaluation export.
+  const shuffledQuestions = useMemo(
+    () => (spec ? spec.questions.map(shuffleQuestion) : []),
+    [spec]
+  );
 
   const [qIndex, setQIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -40,10 +47,10 @@ export const PrePostTestView: React.FC<PrePostTestViewProps> = ({ levelId, phase
     );
   }
 
-  const current = spec.questions[qIndex];
+  const current = shuffledQuestions[qIndex];
 
-  const handlePick = async (optIdx: number) => {
-    const nextAnswers = [...answers, optIdx];
+  const handlePick = async (displayIdx: number) => {
+    const nextAnswers = [...answers, current.originalIndices[displayIdx]];
     setAnswers(nextAnswers);
 
     if (qIndex + 1 < spec.questions.length) {

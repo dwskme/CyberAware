@@ -51,7 +51,7 @@ You do **not** need to know how to code to test CyberAware locally. Make sure yo
 
 The script automatically checks Node & Python, installs everything needed on the first run, starts the game, and opens **http://localhost:5173** in your browser. Press `Ctrl+C` (Mac/Linux) or close the two launcher windows (Windows) when you're finished.
 
-> **Tip for Presenters & Graders:** You can also enable **Presenter Demo Mode** directly on the game's title screen, or visit `http://localhost:5173/?demo=1`. Once players finish Level 1, click **Eval CSV** in the top bar to download an anonymized spreadsheet of Before/After test scores and survey results.
+> **Tip for Presenters & Graders:** You can also enable **Presenter Demo Mode** directly on the game's title screen, or visit `http://localhost:5173/?demo=1`. Once players finish Level 1, click **Eval CSV** in the top bar and enter the export key to download a spreadsheet of Before/After test scores and survey results. The key is printed in the **CyberAware Backend** window when it starts (or set your own fixed key with the `CYBERAWARE_EXPORT_KEY` environment variable). Players never see the key.
 
 ---
 
@@ -102,7 +102,7 @@ npm run dev
 ```
 
 ### Evaluation Export Endpoint
-- `GET http://127.0.0.1:8000/api/export/evaluation.csv?key=cyberaware-eval`  
-  Override the default export key or token secret via environment variables (`CYBERAWARE_EXPORT_KEY`, `CYBERAWARE_SECRET_KEY`).
+- `GET http://127.0.0.1:8000/api/export/evaluation.csv` with header `X-Export-Key: <key>`  
+  If `CYBERAWARE_EXPORT_KEY` is not set, the backend generates a random key on each start and prints it to its console. Set `CYBERAWARE_SECRET_KEY` to override the token-signing secret.
 
 </details>

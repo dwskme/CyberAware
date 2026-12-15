@@ -18,6 +18,7 @@ import { getLessonById, getLessonsForLevel } from '../../content';
 import { Hotspot } from '../../content/schema';
 import { useGameStore } from '../../store/useGameStore';
 import { playSfx } from '../../utils/sound';
+import { shufflePractiseStep, shuffleQuestion } from '../../utils/shuffle';
 import { GameHUD } from '../shell/GameHUD';
 import { FieldGuideDrawer } from '../shell/FieldGuideDrawer';
 import { RecoveryDrillModal } from '../shell/RecoveryDrillModal';
@@ -49,6 +50,18 @@ export const LessonRunner: React.FC<{ lessonId: string }> = ({ lessonId }) => {
   } = useGameStore();
 
   const [phase, setPhase] = useState<Phase>('learn');
+
+  // Shuffle answer order once per play-through (Replay bumps the round to reshuffle),
+  // so the correct answer isn't always in the same position.
+  const [playRound, setPlayRound] = useState(0);
+  const shuffledPractise = useMemo(
+    () => (lesson ? lesson.practise.map(shufflePractiseStep) : []),
+    [lesson, playRound]
+  );
+  const shuffledCheck = useMemo(
+    () => (lesson ? lesson.check.map(shuffleQuestion) : []),
+    [lesson, playRound]
+  );
   const [fieldGuideOpen, setFieldGuideOpen] = useState(false);
 
   // Typewriter RPG dialogue state for Step 1
@@ -80,6 +93,7 @@ export const LessonRunner: React.FC<{ lessonId: string }> = ({ lessonId }) => {
   // Step 2: Spot It + Tactile Toolbelt
   const [activeTool, setActiveTool] = useState<ActiveTool>('flag');
   const [foundGoalIds, setFoundGoalIds] = useState<string[]>([]);
+  const [flaggedDecoyIds, setFlaggedDecoyIds] = useState<string[]>([]);
   const [feedbackBanner, setFeedbackBanner] = useState<{
     kind: 'good' | 'bad' | 'hint';
     text: string;
@@ -186,6 +200,12 @@ export const LessonRunner: React.FC<{ lessonId: string }> = ({ lessonId }) => {
         fireCelebration(false);
       }
     } else {
+      // A decoy only costs a shield the first time it is flagged.
+      if (flaggedDecoyIds.includes(hs.targetId)) {
+        setFeedbackBanner({ kind: 'bad', text: `Already checked — not a threat: ${hs.feedback}` });
+        return;
+      }
+      setFlaggedDecoyIds((ids) => [...ids, hs.targetId]);
       playSfx('wrong', muted);
       setScore((s) => Math.max(0, s - 3));
       setWrongAttempts((w) => w + 1);
@@ -240,7 +260,7 @@ export const LessonRunner: React.FC<{ lessonId: string }> = ({ lessonId }) => {
     }
   };
 
-  const currentCheckQ = lesson.check[checkIdx];
+  const currentCheckQ = shuffledCheck[checkIdx];
   const handleCheckPick = (optIdx: number) => {
     if (checkPicked !== null) return;
     setCheckPicked(optIdx);
@@ -647,10 +667,10 @@ export const LessonRunner: React.FC<{ lessonId: string }> = ({ lessonId }) => {
               className="max-w-4xl mx-auto w-full"
             >
               <DecisionBriefStage
-                key={lesson.practise[practiseIdx].id}
+                key={`${playRound}-${shuffledPractise[practiseIdx].id}`}
                 character={lesson.scene.character}
                 characterName={lesson.scene.characterName}
-                step={lesson.practise[practiseIdx]}
+                step={shuffledPractise[practiseIdx]}
                 stepNumber={practiseIdx + 1}
                 totalSteps={lesson.practise.length}
                 onChoiceResult={handlePractiseChoice}
@@ -824,10 +844,12 @@ export const LessonRunner: React.FC<{ lessonId: string }> = ({ lessonId }) => {
                   type="button"
                   onClick={() => {
                     setPhase('learn');
+                    setPlayRound((r) => r + 1);
                     setScore(0);
                     setHintsUsed(0);
                     setWrongAttempts(0);
                     setFoundGoalIds([]);
+                    setFlaggedDecoyIds([]);
                     setFeedbackBanner(null);
                     setHintTierByGoal({});
                     setHighlightedTargetId(null);
