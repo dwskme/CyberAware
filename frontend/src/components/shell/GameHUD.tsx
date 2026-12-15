@@ -43,6 +43,34 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
     logout,
   } = useGameStore();
 
+  // The export key lives only on the backend (printed in its console window at startup),
+  // so ask the presenter for it instead of shipping it to every player's browser.
+  const handleEvalExport = async () => {
+    const key = window.prompt(
+      'Enter the evaluation export key (shown in the CyberAware backend window at startup):'
+    );
+    if (!key || !key.trim()) return;
+    try {
+      const res = await fetch('/api/export/evaluation.csv', {
+        headers: { 'X-Export-Key': key.trim() },
+      });
+      if (!res.ok) {
+        window.alert(res.status === 403 ? 'That export key is not correct.' : `Export failed (HTTP ${res.status}).`);
+        return;
+      }
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cyberaware_evaluation.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      window.alert('Could not reach the CyberAware backend to export the CSV.');
+    }
+  };
+
   const lvlId = lessonHud?.levelId ?? activeLevelId;
   const lives = levels[lvlId]?.livesRemaining ?? 5;
   const totalStars = Object.values(lessons).reduce((acc, l) => acc + l.bestStars, 0);
@@ -188,15 +216,15 @@ export const GameHUD: React.FC<GameHUDProps> = ({ lessonHud }) => {
               </button>
 
               {backendOnline && (
-                <a
-                  href="/api/export/evaluation.csv?key=cyberaware-eval"
-                  download="cyberaware_evaluation.csv"
+                <button
+                  type="button"
+                  onClick={handleEvalExport}
                   className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl btn-arcade-navy text-sm font-extrabold text-teal-200"
-                  title="Download anonymized Pre/Post test & survey CSV"
+                  title="Download Pre/Post test & survey CSV (presenter key required)"
                 >
                   <Download className="w-4 h-4" />
                   Eval CSV
-                </a>
+                </button>
               )}
             </>
           )}

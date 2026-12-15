@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ShieldAlert, ShieldCheck, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { buildRecoveryDrillQuestions } from '../../content';
 import { useGameStore } from '../../store/useGameStore';
+import { shuffleQuestion } from '../../utils/shuffle';
 
 interface RecoveryDrillModalProps {
   levelId: number;
@@ -15,7 +16,10 @@ export const RecoveryDrillModal: React.FC<RecoveryDrillModalProps> = ({
   onRestartLevel,
 }) => {
   const { missedConcepts, completeRecoveryDrill, resetLevelLives } = useGameStore();
-  const questions = useMemo(() => buildRecoveryDrillQuestions(missedConcepts), [missedConcepts]);
+  const questions = useMemo(
+    () => buildRecoveryDrillQuestions(missedConcepts).map(shuffleQuestion),
+    [missedConcepts]
+  );
 
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);

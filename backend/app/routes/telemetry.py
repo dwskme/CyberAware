@@ -1,7 +1,9 @@
 import csv
+import hmac
 import io
 import json
 import os
+import secrets
 from typing import Any, List, Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Response, status
@@ -14,7 +16,26 @@ from ..models import LessonAttempt, RecoveryDrillLog, SurveyResponse, TestSubmis
 
 router = APIRouter(prefix="/api", tags=["telemetry"])
 
-EXPORT_KEY = os.environ.get("CYBERAWARE_EXPORT_KEY", "cyberaware-eval")
+def _load_export_key() -> str:
+    """Use CYBERAWARE_EXPORT_KEY if set; otherwise generate a random key for this run.
+
+    The key is never sent to the browser. When it is generated, it is printed to the
+    backend console so the presenter/grader can paste it into the Eval CSV prompt.
+    """
+    configured = os.environ.get("CYBERAWARE_EXPORT_KEY", "").strip()
+    if configured:
+        return configured
+    generated = secrets.token_urlsafe(12)
+    print(
+        "\n[CyberAware] Evaluation CSV export key for this run: "
+        f"{generated}\n"
+        "             (set CYBERAWARE_EXPORT_KEY to use a fixed key)\n",
+        flush=True,
+    )
+    return generated
+
+
+EXPORT_KEY = _load_export_key()
 
 
 class TestSubmissionRequest(BaseModel):
@@ -96,11 +117,11 @@ def export_evaluation_csv(
     key: Optional[str] = None,
     session: Session = Depends(get_session),
 ):
-    provided = x_export_key or key
-    if provided != EXPORT_KEY:
+    provided = x_export_key or key or ""
+    if not hmac.compare_digest(provided.encode("utf-8"), EXPORT_KEY.encode("utf-8")):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Missing or invalid evaluation export key (pass ?key=cyberaware-eval or X-Export-Key header)",
+            detail="Missing or invalid evaluation export key",
         )
 
     users = session.exec(select(User)).all()
